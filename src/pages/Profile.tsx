@@ -130,7 +130,8 @@ export function Profile() {
       const contentError = await imageContentError(f);
       if (contentError) throw new Error(contentError);
       const upload = await secureImageUpload(f, "avatar");
-      await updateProfile({ avatar_url: upload.publicUrl });
+      const { error: profileError } = await updateProfile({ avatar_url: upload.publicUrl });
+      if (profileError) throw new Error(profileError);
     } catch (err) {
       window.alert(
         err instanceof Error ? err.message : "Could not upload photo.",
