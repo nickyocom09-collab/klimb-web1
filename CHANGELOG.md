@@ -1,6 +1,24 @@
 # Klimb Changelog
 Newest first. Written by Codex after every session for Jarvis.
 
+## 2026-12-24 — NFC route demo and TestFlight 224
+
+### Changed
+- Added a route-profile demo with a one-page Log sheet for Flash, Send, or Project, personal gym/color/grade edits, optional local photo/video, a note, and a reset action. It is accessible under Settings → Explore when `VITE_NFC_DEMO_ENABLED=true`.
+- TypeScript, the web build, and six focused tests passed. The demo was visually checked at phone width.
+- Uploaded **2.11 build 224** to TestFlight. Apple reports it **VALID** and **IN_BETA_TESTING** for the external **Beta Testers** group.
+- Texted Nate the Beta Testers public join link and asked for his TestFlight email so he can also be added directly. The message was delivered; he had not replied at session end.
+
+### Why / decisions
+- The demo lets Nick and Nate review the proposed route profile and compact logging interaction before physical tag provisioning. Demo saves stay local to the screen, so testing cannot create a real Klimb or alter a shared route.
+- The feature flag keeps the practice flow out of a public App Store build unless explicitly enabled.
+
+### Unfinished / release
+- Nate can join through the public TestFlight link now. A direct account invitation awaits the email he uses for TestFlight.
+- The demo does **not** test NFC scanning, backend route assignments, or production log writes; those remain for the physical pilot and server implementation.
+- App Store **2.10** remains live. Version **2.11** has not been submitted for public review. No Supabase schema, plugin, or permission changed.
+- App source changes were packaged from the active local checkout for build 224. This changelog commit excludes those source files because the checkout has unrelated uncommitted work.
+
 ## 2026-12-23 — TestFlight 223 and NFC handoff for Muse/Jarvis
 
 ### Changed
