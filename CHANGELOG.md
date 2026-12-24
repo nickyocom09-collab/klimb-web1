@@ -1,6 +1,29 @@
 # Klimb Changelog
 Newest first. Written by Codex after every session for Jarvis.
 
+## 2026-12-23 — TestFlight 223 and NFC handoff for Muse/Jarvis
+
+### Changed
+- TestFlight **2.11 build 223** is **VALID** and **IN_BETA_TESTING** for the external **Beta Testers** group. The local TypeScript check and web build passed before upload.
+- Message threads now have a centered jump control after scrolling well above the latest message; if a new message arrives while reading older messages, it says **New message**. Tapping it scrolls to the bottom. Edge swipes now leave conversations, route details, project details, and public profiles; partial swipes follow the finger and spring back.
+- A route with no posted gym grade now says **Not graded** prominently in the “Gym says” field. On a climber's own Klimb, the React action is unavailable, while existing reaction totals remain visible. Tapping a reaction count names only reactors who are already friends with the viewer; other reactions stay anonymous in the total.
+- Sending a Klimb directly to a friend from **Share this Klimb** now opens that conversation after a successful send.
+
+### Why / decisions
+- Centered placement gives the jump control a clear relationship to the conversation. Showing it only after a longer scroll or a new incoming message avoids clutter while reading near the bottom.
+- Friend-only names protect other reactors' identities while still making reactions from friends meaningful. Tapping a count is more discoverable than requiring a long press.
+- Direct shares open the thread so the sender can confirm the Klimb arrived and continue talking.
+
+### NFC handoff for Muse
+- **Product flow:** A tag contains a stable, random HTTPS URL (`https://theklimbapp.com/t/<tag-id>`), not the route's grade or media. A server-side assignment maps that tag to the current route. On scan, open the route profile first. One **Log** sheet should show gym, photo, color, and grade together, let the climber choose Flash/Send/Project, attach video or a photo when needed, and make optional corrections **for their own log only**.
+- **Resets:** Retire the old assignment and create a new route assignment for the same physical tag. Historical sends must keep pointing to the old route. The tag URL does not need rewriting. A QR backup can use that same URL.
+- **Current status:** `docs/nfc-route-tags-plan.md`, `src/lib/nfcRouteTags.ts`, `migrations/0058_nfc_tag_route_mapping.sql`, and `admin-site/src/NfcTagsView.tsx` are present in the local app checkout. The admin view is a **placeholder with create/copy actions disabled**; it is not an operational tag management tool. The planned owner-only write endpoint, role checks, tag provisioning, scan/deep-link path, assignment revalidation, and physical pilot still require implementation and testing. Do not describe NFC logging as live.
+- **Safety boundary:** A scan is not proof of gym presence. Revalidate assignment and existing gym eligibility when logging; climber edits must never rewrite shared route data. Gym staff should get only their gym's authorized data, never private climber logs, messages, or media by default.
+
+### Unfinished / release
+- Build 223 needs hands-on testing for the swipe gesture and reaction detail sheet. These code changes were packaged from the active local checkout; this changelog commit does not include the app source files because that checkout contains many unrelated, uncommitted edits.
+- App Store **2.10** remains live; **2.11** has not been submitted for public review. No Supabase schema change, plugin, or permission was applied in this session.
+
 ## 2026-12-23 — Standing handoff and current release snapshot
 
 ### Changed
