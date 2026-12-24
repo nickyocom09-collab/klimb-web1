@@ -1,6 +1,11 @@
 # Klimb Changelog
 Newest first. Written by Codex after every session for Jarvis.
 
+## 2026-12-24 — Source line count
+
+- Read-only count: the iPhone app has 36,654 source lines across 237 TypeScript, JavaScript, CSS, and native Swift files, including tests. The admin dashboard has 267 lines and backend functions have 4,429 lines; together these areas total 41,350 lines. Dependencies and generated builds were excluded.
+- No app code, schema, release, plugin, or permission changed. TestFlight 2.11 build 225 remains the latest uploaded build; App Store 2.10 remains live.
+
 ## 2026-12-24 — TestFlight 225 with arc reactions and NFC demo
 
 ### Changed
