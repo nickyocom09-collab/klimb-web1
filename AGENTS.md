@@ -1,5 +1,14 @@
 # Klimb — Agent Handoff & Full Project Context
 
+## Changelog rule (for Jarvis)
+After every working session — before you finish — append an entry to `CHANGELOG.md` (newest at top) with:
+- Date
+- What changed (features, fixes, refactors) in plain language
+- Why / decisions made and alternatives rejected
+- What's unfinished, blocked, or needs Nick's decision
+- Anything that affects release: build number, TestFlight/App Store status, Supabase/schema changes, new plugins or permissions
+Then commit and push to GitHub. Never skip this, even for small changes. If a session changed nothing, write that. Commit only the session's intended files; do not sweep unrelated local edits into the commit.
+
 You (the AI agent, e.g. Codex) are taking over development of **Klimb**, an iOS
 climbing-logbook app that is almost ready for its first App Store review. This
 file is your complete brief: what the app is, how the code is laid out, how to
