@@ -1,6 +1,19 @@
 # Klimb Changelog
 Newest first. Written by Codex after every session for Jarvis.
 
+## 2026-12-24 — Hide NFC practice route from next build
+
+### Changed
+- Removed the NFC practice route from app routing and the Settings link. The standalone demo source remains in the local checkout for development reference.
+- Set the local demo flag to false. TypeScript and the production web build passed; a bundle check confirmed the practice route, its link, and its code are absent from the new production bundle.
+
+### Why / decisions
+- Nick wants route profiles to open through physical tag taps in the real product, with no practice route visible to ordinary users. Removing routing and navigation avoids relying on a build flag alone.
+
+### Unfinished / release
+- Already uploaded TestFlight **2.11 build 224** still contains the practice route for Nick and Nate. The hiding change will reach TestFlight only with the next uploaded build; no new build was uploaded in this session.
+- Real NFC scan routing and route assignment remain unfinished. No backend/schema, plugin, or permission changed.
+
 ## 2026-12-24 — NFC route demo and TestFlight 224
 
 ### Changed
