@@ -1,6 +1,40 @@
 # Klimb Changelog
 Newest first. Written by Codex after every session for Jarvis.
 
+## 2026-12-24 — TestFlight 225 with arc reactions and NFC demo
+
+### Changed
+- Replaced the large reaction bottom sheet with a compact curved emoji picker near the tapped control. Route reaction counts still tap to show friend-only details; holding the viewer's own reaction opens the picker to change or remove it.
+- Replaced the gym map pulsing-dot loading state with a restrained globe outline and location point.
+- Restored the NFC practice route in Settings for an explicitly enabled **TestFlight** pilot. Fastlane `beta` now builds it only with `NFC_DEMO=1`; the local/default flag is false. The `submit_review` lane refuses a synced binary containing the practice route.
+- Uploaded **2.11 build 225** to TestFlight. Apple reports **VALID** and **IN_BETA_TESTING** for the external **Beta Testers** group. Build 224 remains available as an older build.
+- Focused reaction and demo tests, TypeScript, production web build, and Fastfile syntax check passed before upload.
+
+### Why / decisions
+- Nick wants the arc interaction back and needs the demo route to stay testable while reviewing these UI changes. A separate public build must omit the demo before App Store submission.
+- The explicit TestFlight opt-in and review guard reduce the chance of accidentally submitting a practice flow to the App Store.
+
+### Unfinished / release
+- **Do not submit build 225 to App Store review.** First create, verify, and upload a separate public build with the NFC practice route removed. The route scan/backend pilot is still unfinished; the demo does not write real logs.
+- App Store **2.10** remains live. Version **2.11** has not been submitted for public review. No Supabase schema, plugin, or permission changed.
+- App source changes are in the active local checkout and in the signed TestFlight build; they were not committed with this changelog because that checkout has many unrelated uncommitted files.
+
+## 2026-12-24 — Route reaction gesture and gym loading design
+
+### Changed
+- On a route profile, tapping a reaction count still opens the friend-only reaction details. Holding the climber's own reaction opens a compact floating picker to switch among existing reactions or remove it. The separate “Change reaction” button is removed after a reaction is chosen; “React” remains for the first reaction.
+- Replaced the gym map's pulsing-dot loader with a restrained globe outline and location point.
+- Two focused gesture tests, TypeScript, and the production web build passed.
+
+### Why / decisions
+- Tap and hold now have distinct purposes, matching Nick's requested interaction. The small picker keeps the change action near the reaction instead of opening the full sheet.
+- The globe gives the gym search a recognizable loading state without adding a large card or bright animation.
+
+### Unfinished / release
+- These code changes are in the active local checkout only; **no TestFlight or App Store build was uploaded** in this session. TestFlight **2.11 build 224** remains the newest uploaded build and still shows the NFC practice route. The next build from the current local code will hide that route.
+- App Store **2.10** remains live; **2.11** has not been submitted for public review. No Supabase schema, plugin, or permission changed.
+- App source files were not committed with this changelog because the active checkout contains many unrelated uncommitted changes.
+
 ## 2026-12-24 — Hide NFC practice route from next build
 
 ### Changed
