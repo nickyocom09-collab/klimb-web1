@@ -1,6 +1,15 @@
 # Klimb Changelog
 Newest first. Written by Codex after every session for Jarvis.
 
+## 2026-12-24 — TestFlight 228, NFC Operations, and reset-link fix
+
+- Published Klimb Operations at `https://klimb-operations.nickyocom167.chatgpt.site/` with admin-only route photo/profile creation, tag records, and route-to-tag matching. Production migration `0058_nfc_tag_route_mapping.sql` adds tag assignments with atomic reassignment; the `admin-nfc` Edge Function enforces configured admin identity, AAL2 MFA, origin, and rate limits. Live tag links remain disabled for copying because the app does not yet resolve those assignments or save shared-route logs.
+- Improved the hidden TestFlight NFC demo: a draggable Change details sheet, editable demo log after saving, and Back to Logbook. These changes are local demo state only.
+- Added simple text-message reactions with participant-only database policies, a compact picker, and a custom SVG activity-reaction button. Applied `20261224000000_friend_message_reactions.sql` to production.
+- Moved password-reset navigation ahead of session exchange so a first link tap should show the new-password form instead of opening the signed-in app. Device verification is still needed.
+- Uploaded **2.11 build 228** and attached it to the existing external **Beta Testers** group. Apple reports **VALID / IN_BETA_TESTING**. The first uploader command reported an Apple transport error after acceptance; a same-build retry returned a duplicate-build response, and App Store Connect API confirmed successful processing.
+- TypeScript, web and admin builds, focused demo/deep-link tests, and Edge Function type check passed. The admin route form still needs an authenticated end-to-end browser test. Do not submit build 228 for public App Store review because the hidden NFC demo is included; create a separate public build with that demo omitted first.
+
 ## 2026-12-24 — Source line count
 
 - Read-only count: the iPhone app has 36,654 source lines across 237 TypeScript, JavaScript, CSS, and native Swift files, including tests. The admin dashboard has 267 lines and backend functions have 4,429 lines; together these areas total 41,350 lines. Dependencies and generated builds were excluded.
